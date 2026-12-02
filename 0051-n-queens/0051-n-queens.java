@@ -5,20 +5,17 @@ class Solution {
         for(char[] row:board){
             Arrays.fill(row,'.');
         }
-        arrangeNQueens(0,n,board,ans);
+        boolean[] column=new boolean[n];
+        boolean[] leftDiagonal=new boolean[2*n-1];
+        boolean[] rightDiagonal=new boolean[2*n-1];
+        arrangeNQueens(0,n,board,ans,column,leftDiagonal,rightDiagonal);
         return ans;
     }
-    boolean isSafe(int row,int col,char[][] board){
-        for(int i=0;i<row;i++){
-            for(int j=0;j<board.length;j++){
-                if(board[i][j]=='Q'){
-                    if(j==col||Math.abs(i-row)==Math.abs(j-col)) return false;
-                }
-            }
-        }
+    boolean isSafe(int row,int col,int n,boolean[] column,boolean[] leftDiagonal,boolean[] rightDiagonal){
+        if(column[col]||leftDiagonal[row-col+n-1]||rightDiagonal[row+col]) return false;
         return true;
     }
-    void arrangeNQueens(int row,int n,char[][] board,List<List<String>> ans){
+    void arrangeNQueens(int row,int n,char[][] board,List<List<String>> ans,boolean[] column,boolean[] leftDiagonal,boolean[] rightDiagonal){
         if(row==n){
             List<String> list=new ArrayList<>();
             for(char[] q:board){
@@ -28,10 +25,16 @@ class Solution {
             return;
         }
         for(int col=0;col<n;col++){
-            if(isSafe(row,col,board)){
+            if(isSafe(row,col,n,column,leftDiagonal,rightDiagonal)){
                 board[row][col]='Q';
-                arrangeNQueens(row+1,n,board,ans);
+                column[col]=true;
+                leftDiagonal[row-col+n-1]=true;
+                rightDiagonal[row+col]=true;
+                arrangeNQueens(row+1,n,board,ans,column,leftDiagonal,rightDiagonal);
                 board[row][col]='.';
+                column[col]=false;
+                leftDiagonal[row-col+n-1]=false;
+                rightDiagonal[row+col]=false;
             }
         }
     }
