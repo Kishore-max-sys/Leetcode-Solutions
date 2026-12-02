@@ -17,16 +17,28 @@ class Solution {
         board[i][j]='#';
         char ch=word.charAt(ind);
         if(j>0&&board[i][j-1]==ch){
-            if(wordSearch(ind+1,i,j-1,board,word,n)==true) return true;
+            if(wordSearch(ind+1,i,j-1,board,word,n)==true){
+                board[i][j]=temp;
+                return true;
+            }
         }
         if(j<board[i].length-1&&board[i][j+1]==ch){
-            if(wordSearch(ind+1,i,j+1,board,word,n)==true) return true;
+            if(wordSearch(ind+1,i,j+1,board,word,n)==true){
+                board[i][j]=temp;
+                return true;
+            }
         }
         if(i>0&&board[i-1][j]==ch){
-            if(wordSearch(ind+1,i-1,j,board,word,n)==true) return true;
+            if(wordSearch(ind+1,i-1,j,board,word,n)==true){
+                board[i][j]=temp;
+                return true;
+            }
         }
         if(i<board.length-1&&board[i+1][j]==ch){
-            if(wordSearch(ind+1,i+1,j,board,word,n)==true) return true;
+            if(wordSearch(ind+1,i+1,j,board,word,n)==true){
+                board[i][j]=temp;
+                return true;
+            }
         }
         board[i][j]=temp;
         return false;
